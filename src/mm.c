@@ -38,13 +38,16 @@ int mm_init(void)
  */
 void *mm_malloc(size_t size)
 {
-    int newsize = ALIGN(size + SIZE_T_SIZE);
-    void *p = mem_sbrk(newsize);
-    if (p == (void *)-1)
-	return NULL;
-    else {
-        *(size_t *)p = size;
-        return (void *)((char *)p + SIZE_T_SIZE);
+    while(true)
+    {
+        int newsize = ALIGN(size + SIZE_T_SIZE);
+        void *p = mem_sbrk(newsize);
+        if (p == (void *)-1)
+        return NULL;
+        else {
+            *(size_t *)p = size;
+            return (void *)((char *)p + SIZE_T_SIZE);
+        }
     }
 }
 
